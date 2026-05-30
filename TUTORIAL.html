@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial — Live Reader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+:root{--bg:#08090d;--s1:#0f1018;--s2:#161820;--accent:#fe2c55;--cyan:#25f4ee;--gold:#fbbf24;--green:#22c55e;--text:#eeeef5;--muted:#565670;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;padding:20px 16px 40px;max-width:600px;margin:0 auto;}
+h1{font-size:26px;font-weight:900;margin-bottom:4px;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:28px;}
+.step{background:var(--s1);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid rgba(255,255,255,.06);}
+.step-num{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.step-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+.step-body{font-size:14px;line-height:1.65;color:rgba(238,238,245,.8);}
+.step-body b{color:var(--cyan);}
+.step-body code{background:var(--s2);border-radius:6px;padding:2px 7px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);}
+.step-body a{color:var(--accent);text-decoration:none;}
+.tip{background:rgba(37,244,238,.07);border:1px solid rgba(37,244,238,.2);border-radius:10px;padding:12px;margin-top:10px;font-size:13px;color:var(--cyan);}
+.warn{background:rgba(254,44,85,.07);border:1px solid rgba(254,44,85,.2);border-radius:10px;padding:12px;margin-top:10px;font-size:13px;color:#fca5a5;}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:10px;}
+</style>
+</head>
+<body>
+<h1>Tutorial de Configuração</h1>
+<p class="subtitle">Siga os passos abaixo para ter o chat lendo automático na sua live</p>
+
+<div class="step">
+  <div class="step-num">Passo 1</div>
+  <div class="step-title">📁 Criar conta no GitHub (gratuito)</div>
+  <div class="step-body">
+    Acesse <a href="https://github.com" target="_blank">github.com</a> e crie uma conta gratuita com seu email.<br><br>
+    Depois, acesse <a href="https://github.com/new" target="_blank">github.com/new</a> e crie um repositório novo chamado <code>live-reader</code>. Deixa público e clica em <b>Create repository</b>.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 2</div>
+  <div class="step-title">📤 Subir o servidor no GitHub</div>
+  <div class="step-body">
+    No repositório que você criou, clique em <b>Add file → Upload files</b>.<br><br>
+    Arraste os 2 arquivos do servidor (<code>server.js</code> e <code>package.json</code>) e clica em <b>Commit changes</b>.
+    <div class="tip">💡 Esses arquivos estão no zip que você baixou junto com este tutorial.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 3</div>
+  <div class="step-title">🚂 Criar conta no Railway</div>
+  <div class="step-body">
+    Acesse <a href="https://railway.app" target="_blank">railway.app</a> e clique em <b>Login</b>.<br><br>
+    Escolha <b>Login with GitHub</b> — vai conectar automático com a conta que você criou.
+    <div class="tip">💡 O Railway dá <b>$5 grátis por mês</b> — suficiente pra rodar o servidor durante suas lives sem pagar nada.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 4</div>
+  <div class="step-title">🚀 Subir o servidor no Railway</div>
+  <div class="step-body">
+    Dentro do Railway:<br><br>
+    1. Clique em <b>New Project</b><br>
+    2. Escolha <b>Deploy from GitHub repo</b><br>
+    3. Selecione o repositório <code>live-reader</code><br>
+    4. Clique em <b>Deploy Now</b><br><br>
+    Aguarda uns 2 minutos. Quando aparecer <b>✅ Active</b> tá pronto.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 5</div>
+  <div class="step-title">🔗 Pegar a URL do servidor</div>
+  <div class="step-body">
+    No Railway, clique no seu projeto → aba <b>Settings</b> → seção <b>Networking</b> → clique em <b>Generate Domain</b>.<br><br>
+    Vai aparecer uma URL assim: <code>live-reader-production.up.railway.app</code><br><br>
+    <b>Copie essa URL completa com https://</b>
+    <div class="warn">⚠️ Guarda essa URL, você vai precisar dela no app.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 6</div>
+  <div class="step-title">📱 Configurar o app no celular</div>
+  <div class="step-body">
+    1. Abra o arquivo <code>app.html</code> no Chrome do celular<br>
+    2. Toca no ⚙️ (configurações) no canto inferior direito<br>
+    3. No campo <b>URL do servidor</b>, cola a URL que você copiou no passo 5<br>
+    4. Ajusta a voz, velocidade e o que você quer que seja lido<br>
+    5. Fecha as configurações
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Passo 7</div>
+  <div class="step-title">🎵 Usar durante a live</div>
+  <div class="step-body">
+    1. Inicia a sua live no TikTok normalmente<br>
+    2. Abre o app no Chrome (pode ser numa segunda aba ou segundo celular)<br>
+    3. Digita seu <b>@usuário do TikTok</b> no campo<br>
+    4. Clica em <b>▶ Conectar</b><br>
+    5. Aparece <b>✅ Conectado</b> — pronto!<br><br>
+    A partir daí, <b>tudo é automático</b>: mensagens, presentes, seguidores — tudo é lido em voz alta sozinho!
+    <div class="tip">💡 Deixa o app aberto com o som no máximo. O celular não pode dormir enquanto tiver lendo — ativa o "Não perturbe" pra não ter interrupções.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">Problemas comuns</div>
+  <div class="step-title">🛠 Resolução de problemas</div>
+  <div class="step-body">
+    <b>❌ "Não foi possível conectar"</b><br>
+    → Verifique se a live está ao vivo no TikTok. O servidor só conecta quando a live está ativa.<br><br>
+    <b>❌ "Configure a URL do servidor"</b><br>
+    → Você esqueceu de colar a URL do Railway nas configurações (⚙️).<br><br>
+    <b>❌ Voz não fala nada</b><br>
+    → No iPhone, você precisa tocar na tela uma vez antes da voz funcionar (restrição do iOS). Toca no botão Conectar e já ativa.<br><br>
+    <b>❌ Servidor offline no Railway</b><br>
+    → O Railway desliga projetos inativos no plano gratuito. Acesse railway.app e clique em Restart no seu projeto antes de começar a live.
+  </div>
+</div>
+
+</body>
+</html>
